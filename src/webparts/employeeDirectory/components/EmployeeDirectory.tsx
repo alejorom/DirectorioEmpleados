@@ -1,43 +1,45 @@
 import * as React from 'react';
 import styles from './EmployeeDirectory.module.scss';
-import type { IEmployeeDirectoryProps } from './IEmployeeDirectoryProps';
-import { escape } from '@microsoft/sp-lodash-subset';
+import { IEmployeeDirectoryProps } from './IEmployeeDirectoryProps';
+import { useEmployees } from '../hooks/useEmployees';
+import { EmployeeCard } from './EmployeeCard';
+import { Spinner, SpinnerSize, MessageBar, MessageBarType, Stack } from '@fluentui/react';
 
-export default class EmployeeDirectory extends React.Component<IEmployeeDirectoryProps, {}> {
-  public render(): React.ReactElement<IEmployeeDirectoryProps> {
-    const {
-      description,
-      isDarkTheme,
-      environmentMessage,
-      hasTeamsContext,
-      userDisplayName
-    } = this.props;
+const EmployeeDirectory: React.FunctionComponent<IEmployeeDirectoryProps> = (props) => {
+  // 1. Llamamos a nuestro Hook personalizado
+  const { employees, loading, error } = useEmployees(props.context);
 
-    return (
-      <section className={`${styles.employeeDirectory} ${hasTeamsContext ? styles.teams : ''}`}>
-        <div className={styles.welcome}>
-          <img alt="" src={isDarkTheme ? require('../assets/welcome-dark.png') : require('../assets/welcome-light.png')} className={styles.welcomeImage} />
-          <h2>Well done, {escape(userDisplayName)}!</h2>
-          <div>{environmentMessage}</div>
-          <div>Web part property value: <strong>{escape(description)}</strong></div>
+  return (
+    <div className={styles.employeeDirectory}>
+      <h2 style={{ textAlign: 'center' }}>👥 Directorio de Empleados</h2>
+      <hr />
+
+      {/* 2. Manejo de estado: Error */}
+      {error && (
+        <MessageBar messageBarType={MessageBarType.error}>
+          {error}
+        </MessageBar>
+      )}
+
+      {/* 3. Manejo de estado: Cargando */}
+      {loading ? (
+        <Stack horizontalAlign="center" styles={{ root: { marginTop: 40 } }}>
+          <Spinner size={SpinnerSize.large} label="Buscando colaboradores..." />
+        </Stack>
+      ) : (
+        /* 4. Renderizado de la lista de empleados */
+        <div className={styles.employeeGrid}>
+          {employees.length > 0 ? (
+            employees.map(item => (
+              <EmployeeCard key={item.id} employee={item} />
+            ))
+          ) : (
+            <p style={{ textAlign: 'center' }}>No se encontraron empleados.</p>
+          )}
         </div>
-        <div>
-          <h3>Welcome to SharePoint Framework!</h3>
-          <p>
-            The SharePoint Framework (SPFx) is a extensibility model for Microsoft Viva, Microsoft Teams and SharePoint. It&#39;s the easiest way to extend Microsoft 365 with automatic Single Sign On, automatic hosting and industry standard tooling.
-          </p>
-          <h4>Learn more about SPFx development:</h4>
-          <ul className={styles.links}>
-            <li><a href="https://aka.ms/spfx" target="_blank" rel="noreferrer">SharePoint Framework Overview</a></li>
-            <li><a href="https://aka.ms/spfx-yeoman-graph" target="_blank" rel="noreferrer">Use Microsoft Graph in your solution</a></li>
-            <li><a href="https://aka.ms/spfx-yeoman-teams" target="_blank" rel="noreferrer">Build for Microsoft Teams using SharePoint Framework</a></li>
-            <li><a href="https://aka.ms/spfx-yeoman-viva" target="_blank" rel="noreferrer">Build for Microsoft Viva Connections using SharePoint Framework</a></li>
-            <li><a href="https://aka.ms/spfx-yeoman-store" target="_blank" rel="noreferrer">Publish SharePoint Framework applications to the marketplace</a></li>
-            <li><a href="https://aka.ms/spfx-yeoman-api" target="_blank" rel="noreferrer">SharePoint Framework API reference</a></li>
-            <li><a href="https://aka.ms/m365pnp" target="_blank" rel="noreferrer">Microsoft 365 Developer Community</a></li>
-          </ul>
-        </div>
-      </section>
-    );
-  }
-}
+      )}
+    </div>
+  );
+};
+
+export default EmployeeDirectory;
