@@ -15,11 +15,12 @@ export const useEmployees = (
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | undefined>(undefined);
 
-  const fetchEmployees = async (): Promise<void> => {
+  const fetchEmployees = async (searchTerm?: string): Promise<void> => {
     try {
       setLoading(true);
       const service = new GraphService(context);
-      const data = await service.getEmployees();
+      // Pasamos el término al servicio
+      const data = await service.getEmployees(searchTerm);
       setEmployees(data);
       setError(undefined);
     } catch (err) {
