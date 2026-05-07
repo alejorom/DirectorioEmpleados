@@ -25,11 +25,11 @@ export class GraphService {
                 .get();
 
             // Transformamos la respuesta de Graph a nuestro modelo IEmployee
-            return response.value.map((user: any): IEmployee => {
+            return response.value.map((user: IEmployee): IEmployee => {
                 return {
                     id: user.id,
                     displayName: user.displayName,
-                    mail: user.mail || user.userPrincipalName, // Fallback si no tiene mail
+                    mail: user.mail,
                     jobTitle: user.jobTitle,
                     department: user.department,
                     officeLocation: user.officeLocation

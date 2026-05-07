@@ -7,12 +7,6 @@
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
-    "webApiPermissionRequests": [
-      {
-        "resource": "Microsoft Graph",
-        "scope": "User.Read.All"
-      }
-    ],
     "developer": {
       "name": "",
       "websiteUrl": "",
@@ -31,6 +25,12 @@
       "videoUrl": "",
       "categories": []
     },
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read.All"
+      }
+    ],    
     "features": [
       {
         "title": "directorio-empleados Feature",
