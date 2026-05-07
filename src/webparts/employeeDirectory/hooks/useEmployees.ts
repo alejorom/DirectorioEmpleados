@@ -9,7 +9,7 @@ export const useEmployees = (
   employees: IEmployee[];
   loading: boolean;
   error: string | undefined;
-  refresh: () => Promise<void>;
+  searchEmployees: (searchTerm?: string) => Promise<void>
 } => {
   const [employees, setEmployees] = useState<IEmployee[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -41,6 +41,6 @@ export const useEmployees = (
     employees,
     loading,
     error,
-    refresh: fetchEmployees, // Permitimos que la UI pida recargar datos
+    searchEmployees: fetchEmployees // Exponemos la función de búsqueda para la UI
   };
 };
