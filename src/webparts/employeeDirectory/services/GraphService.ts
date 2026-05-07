@@ -1,6 +1,6 @@
 import { MSGraphClientV3 } from '@microsoft/sp-http';
 import { WebPartContext } from '@microsoft/sp-webpart-base';
-import { IEmployee } from '../models/IEmployee';
+import { IEmployee, IGraphUserResponse } from '../models/IEmployee';
 
 export class GraphService {
     private _context: WebPartContext;
@@ -25,14 +25,14 @@ export class GraphService {
                 .get();
 
             // Transformamos la respuesta de Graph a nuestro modelo IEmployee
-            return response.value.map((user: IEmployee): IEmployee => {
+            return response.value.map((user: IGraphUserResponse): IEmployee => {
                 return {
                     id: user.id,
                     displayName: user.displayName,
-                    mail: user.mail,
-                    jobTitle: user.jobTitle,
-                    department: user.department,
-                    officeLocation: user.officeLocation
+                    mail: user.mail || user.userPrincipalName || 'Sin correo',
+                    jobTitle: user.jobTitle || 'Sin cargo',
+                    department: user.department || 'Sin departamento',
+                    officeLocation: user.officeLocation || 'Sin ubicación'
                 };
             });
         } catch (error) {
