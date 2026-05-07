@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "directorio-empleados-client-side-solution",
+    "id": "0f4216e1-ca3e-4c6d-9b8a-ce20287c60cb",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "directorio-empleados description"
+      },
+      "longDescription": {
+        "default": "directorio-empleados description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "directorio-empleados Feature",
+        "description": "The feature that activates elements of the directorio-empleados solution.",
+        "id": "0ba099d6-4b15-4e77-9b3a-4c694a1b262a",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/directorio-empleados.sppkg"
+  }
+}
