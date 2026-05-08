@@ -8,36 +8,72 @@ import {
   SpinnerSize, 
   MessageBar, 
   MessageBarType, 
-  SearchBox, // <-- Nuevo componente
+  SearchBox, 
   Stack 
 } from '@fluentui/react';
+import { Dropdown, IDropdownOption } from '@fluentui/react';
 
 const EmployeeDirectory: React.FunctionComponent<IEmployeeDirectoryProps> = (props) => {
   // Extraemos searchEmployees de nuestro hook
   const { employees, loading, error, searchEmployees } = useEmployees(props.context);
+  const [selectedDept, setSelectedDept] = React.useState<string | undefined>(undefined);
+  const [selectedLoc, setSelectedLoc] = React.useState<string | undefined>(undefined);
+  const [currentSearch, setCurrentSearch] = React.useState<string>("");
 
-  // Función que se dispara al escribir o darle a la lupa
-  const _onSearch = (newValue: string): void => {
-    void searchEmployees(newValue);
-  };
+const _onFilterChange = (dept?: string, loc?: string, search?: string): void => {
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    searchEmployees(search, dept, loc);
+};  
 
   return (
     <div className={styles.employeeDirectory}>
       <h2 style={{ textAlign: 'center' }}>👥 Directorio de Empleados</h2>
-      
-      {/* Caja de Búsqueda */}
-      <div style={{ maxWidth: 400, margin: '0 auto 20px auto' }}>
-        <SearchBox
-          placeholder="Busca por nombre o correo..."
-          onSearch={_onSearch}
-          onClear={() => void searchEmployees()}
-          onChange={(_, newValue) => {
-            // Opcional: Búsqueda en tiempo real si el texto tiene más de 3 letras
-            if (newValue && newValue.length > 3) _onSearch(newValue);
-            if (!newValue) void searchEmployees();
-          }}
+
+      <Stack horizontal tokens={{ childrenGap: 20 }} horizontalAlign="center" style={{ marginBottom: 20, padding: '0 20px' }}>
+        {/* 1. ÚNICA CAJA DE BÚSQUEDA */}
+        <SearchBox 
+          placeholder="Nombre o correo..."
+          styles={{ root: { width: 300 } }}
+          value={currentSearch}
+          onChange={(_, newValue) => setCurrentSearch(newValue || "")}
+          onSearch={(val) => _onFilterChange(selectedDept, selectedLoc, val)}
+          onClear={() => { setCurrentSearch(""); _onFilterChange(selectedDept, selectedLoc, ""); }}
         />
-      </div>
+        
+        {/* 2. FILTRO DEPARTAMENTO */}
+        <Dropdown
+          placeholder="Departamento"
+          selectedKey={selectedDept}
+          options={[
+            { key: '', text: 'Todos los Deptos' },
+            { key: 'IT', text: 'IT' },
+            { key: 'HR', text: 'Recursos Humanos' }
+          ]}
+          onChange={(_, opt?: IDropdownOption) => { 
+            const val = opt ? (opt.key as string) : "";
+            setSelectedDept(val); 
+            _onFilterChange(val, selectedLoc, currentSearch); 
+          }}
+          styles={{ dropdown: { width: 180 } }}
+        />
+
+        {/* 3. FILTRO UBICACIÓN */}
+        <Dropdown
+          placeholder="Ubicación"
+          selectedKey={selectedLoc}
+          options={[
+            { key: '', text: 'Todas las Sedes' },
+            { key: 'Madrid', text: 'Madrid' },
+            { key: 'Seattle', text: 'Seattle' }
+          ]}
+          onChange={(_, opt?: IDropdownOption) => { 
+            const val = opt ? (opt.key as string) : "";
+            setSelectedLoc(val); 
+            _onFilterChange(selectedDept, val, currentSearch); 
+          }}
+          styles={{ dropdown: { width: 180 } }}
+        />
+      </Stack>
 
       <hr />
 
